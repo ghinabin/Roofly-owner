@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useApp } from "@/components/AppProvider";
 import { Field } from "@/components/Form";
 import { Logo } from "@/components/Icon";
+import { enterDemo, hardGo } from "@/lib/demo-client";
 
 export default function Login() {
   const { sb, t, lang, setLangLocal, reload } = useApp();
@@ -67,6 +68,9 @@ export default function Login() {
                     <Field id="em" label={t("email")} type="email" inputMode="email" autoComplete="email" value={email} onChange={setEmail} />
                     <button className="btn" type="submit" disabled={busy}>{t("sendCode")}</button>
                   </form>
+                  <div className="ordiv">{t("orDemo")}</div>
+                  <button className="btn gh" type="button" onClick={() => { enterDemo(); hardGo("/"); }}>{t("tryDemo")}</button>
+                  <p className="small" style={{ margin: "8px 0 0", textAlign: "center" }}>{t("tryDemoS")}</p>
                 </>
               ) : (
                 <form onSubmit={verify} noValidate>

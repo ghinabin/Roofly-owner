@@ -88,7 +88,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     // first load from Supabase; state is only set after the network replies
     // eslint-disable-next-line react-hooks/set-state-in-effect
     load();
-    const { data: sub } = sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") router.replace("/login"); });
+    const { data: sub } = sb.auth.onAuthStateChange((ev: string) => { if (ev === "SIGNED_OUT") router.replace("/login"); });
     return () => sub.subscription.unsubscribe();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

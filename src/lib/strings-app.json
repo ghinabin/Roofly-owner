@@ -130,5 +130,29 @@
 "sampleRemoved": [
 "Sample data removed",
 "नमुना डाटा हटाइयो"
+],
+"orDemo": [
+"or just look around",
+"वा सिधै हेर्नुहोस्"
+],
+"tryDemo": [
+"Try the demo, no sign-in",
+"डेमो हेर्नुहोस्, साइन इन बिना"
+],
+"tryDemoS": [
+"Data stays on this phone only.",
+"डाटा यही फोनमा मात्र रहन्छ।"
+],
+"demoMode": [
+"Demo mode",
+"डेमो मोड"
+],
+"demoModeS": [
+"Data stays on this device",
+"डाटा यही उपकरणमा रहन्छ"
+],
+"leaveDemo": [
+"Leave demo and delete its data",
+"डेमो छोड्नुहोस् र डाटा मेटाउनुहोस्"
 ]
 }

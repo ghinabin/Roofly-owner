@@ -6,6 +6,7 @@ import { Gate } from "@/components/Gate";
 import { Shell, H1 } from "@/components/Shell";
 import { Icon } from "@/components/Icon";
 import { initials } from "@/lib/ledger";
+import { hardGo, isDemo } from "@/lib/demo-client";
 import { useState } from "react";
 import { SAMPLE_AREA, addSample, removeSample } from "@/lib/sample";
 
@@ -26,14 +27,15 @@ function MoreView() {
     setBusy(false);
   };
   const router = useRouter();
-  const signOut = async () => { await sb.auth.signOut(); router.replace("/login"); };
+  const demo = isDemo();
+  const signOut = async () => { await sb.auth.signOut(); if (demo) hardGo("/login"); else router.replace("/login"); };
   return (
     <Shell tabs title={t("tMore")}>
       <div className="pad morev">
         <H1>{t("tMore")}</H1>
         <div className="pcard" style={{ cursor: "default" }}>
           <span className="av pav">{initials(profile?.name || "?")}</span>
-          <span className="tx"><span className="pn">{profile?.name}</span><span className="pp">{email}</span><span className="ps"><Icon n="check" />{t("syncedNow")}</span></span>
+          <span className="tx"><span className="pn">{profile?.name}</span><span className="pp">{demo ? t("demoMode") : email}</span><span className="ps"><Icon n={demo ? "info" : "check"} />{demo ? t("demoModeS") : t("syncedNow")}</span></span>
         </div>
         <h2 className="sh">{t("manage")}</h2>
         <ul className="list set">
@@ -63,7 +65,7 @@ function MoreView() {
               </div>
             </div>
           </li>
-          <li><button className="row" type="button" onClick={signOut}><span className="si neg-t"><Icon n="back" /></span><span className="tx"><span className="r1 neg-t">{t("signOut")}</span></span></button></li>
+          <li><button className="row" type="button" onClick={signOut}><span className="si neg-t"><Icon n="back" /></span><span className="tx"><span className="r1 neg-t">{demo ? t("leaveDemo") : t("signOut")}</span></span></button></li>
         </ul>
         <p className="small" style={{ textAlign: "center", marginTop: 24 }}>Roofly · v0.1</p>
       </div>

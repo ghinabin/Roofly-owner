@@ -25,6 +25,10 @@ Rent and fixed monthly charges are **not stored**. They are worked out from each
 
 Dates use Bikram Sambat. They are stored as text `YYYY-MM-DD` (B.S.), and months are stored as `year * 12 + (month - 1)`. Conversion uses the `nepali-date-converter` library, and "today" is always worked out in Nepal time.
 
+## Demo mode (no sign-in)
+
+On the sign-in screen, tap **Try the demo, no sign-in**. The app then runs exactly as it does with the real database, but keeps everything in this browser (localStorage), and no data is sent anywhere. Use **Try with sample data** on Home to fill it with a sample house and 3 tenants. **More → Leave demo** deletes the demo data and goes back to sign-in. The demo stand-in is in `src/lib/demo-client.ts`.
+
 ## Run it on your computer
 
 ```bash
