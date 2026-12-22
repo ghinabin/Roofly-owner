@@ -1,4 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
+import { SUPABASE_URL, SUPABASE_KEY } from "@/lib/supabase/env";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Keeps the Supabase session fresh and sends signed-out visitors to /login.
@@ -6,7 +7,7 @@ export async function proxy(request: NextRequest) {
   // Local browser tests only: never active in production builds.
   if (process.env.NODE_ENV === "development" && process.env.E2E_NO_AUTH === "1") return NextResponse.next({ request });
   let response = NextResponse.next({ request });
-  const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
+  const supabase = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (list) => {
