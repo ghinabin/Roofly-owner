@@ -15,7 +15,7 @@ Rent records for landlords in Nepal. A mobile-first web app: open it in the phon
 - **Record payment:** extra money always counts toward future rent, and receipt numbers run per owner per year (e.g. `2083-0001`).
 - **Remind:** opens WhatsApp, Viber or SMS on your phone with the message filled in.
 - **Money:** payments by month and by method.
-- **More:** language, calendar and sign out.
+- **More:** language, calendar, sign out, and **Add / Remove sample data**: a sample house with 3 tenants, so you can try everything straight after signing in.
 
 Coming next: Close the month (meter readings and photos), Move out and settlement, tenant link pages, family roles, editing and deleting payments.
 

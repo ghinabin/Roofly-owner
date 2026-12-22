@@ -6,6 +6,13 @@ import { NextResponse, type NextRequest } from "next/server";
 export async function proxy(request: NextRequest) {
   // Local browser tests only: never active in production builds.
   if (process.env.NODE_ENV === "development" && process.env.E2E_NO_AUTH === "1") return NextResponse.next({ request });
+  // Email links may land on any page with ?code=...; finish sign-in on the callback route.
+  const code = request.nextUrl.searchParams.get("code");
+  if (code && !request.nextUrl.pathname.startsWith("/auth")) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/auth/callback";
+    return NextResponse.redirect(url);
+  }
   let response = NextResponse.next({ request });
   const supabase = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
     cookies: {

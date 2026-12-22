@@ -9,6 +9,7 @@ import { Icon } from "@/components/Icon";
 import { Av, Empty, PayForm, RemindForm, useTenantView } from "@/components/ui";
 import { fromKey, monthName, mi } from "@/lib/bs";
 import { fmtRs, bal } from "@/lib/ledger";
+import { SAMPLE_AREA } from "@/lib/sample";
 
 type F = "all" | "owes" | "vacant" | "past";
 
@@ -102,7 +103,7 @@ function RentalsView() {
         <section className="pgrp" key={p.id}>
           <div className="phead">
             <span className="pi"><Icon n="bld" /></span>
-            <span className="tx"><span className="pn">{p.name}</span><span className="po">{t("occOf", { o, n: all.length })}{p.area ? " · " + p.area : ""}</span></span>
+            <span className="tx"><span className="pn">{p.name}</span><span className="po">{t("occOf", { o, n: all.length })}{p.area ? " · " + (p.area === SAMPLE_AREA ? t("sampleTag") : p.area) : ""}</span></span>
           </div>
           <ul className="list">
             {us.map((u) => {

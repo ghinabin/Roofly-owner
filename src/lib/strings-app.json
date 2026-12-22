@@ -98,5 +98,37 @@
 "copyText": [
 "Copy message",
 "सन्देश कपी गर्नुहोस्"
+],
+"trySample": [
+"Try with sample data",
+"नमुना डाटासँग हेर्नुहोस्"
+],
+"sampleTag": [
+"Sample data",
+"नमुना डाटा"
+],
+"addSample": [
+"Add sample data",
+"नमुना डाटा थप्नुहोस्"
+],
+"addSampleS": [
+"A sample house with 3 tenants, to try things out",
+"कोसिस गर्न ३ भाडावालसहितको नमुना घर"
+],
+"removeSample": [
+"Remove sample data",
+"नमुना डाटा हटाउनुहोस्"
+],
+"removeSampleS": [
+"Deletes the sample house and its tenants",
+"नमुना घर र यसका भाडावाल मेटाउँछ"
+],
+"sampleAdded": [
+"Sample data added",
+"नमुना डाटा थपियो"
+],
+"sampleRemoved": [
+"Sample data removed",
+"नमुना डाटा हटाइयो"
 ]
 }

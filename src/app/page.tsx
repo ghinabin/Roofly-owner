@@ -8,13 +8,17 @@ import { Icon } from "@/components/Icon";
 import { Av, Empty, PayForm, RemindForm, useTenantView } from "@/components/ui";
 import { dayNum, fromKey, mi, monthName } from "@/lib/bs";
 import { fmtRs, perMonth } from "@/lib/ledger";
+import { addSample } from "@/lib/sample";
+import { useState } from "react";
 
 export default function Home() {
   return <Gate><HomeView /></Gate>;
 }
 
 function HomeView() {
-  const { t, fd, today, profile, data, active, lang, unitOf, openSheet, occupant } = useApp();
+  const { t, fd, today, profile, data, active, lang, unitOf, openSheet, occupant, sb, reload, snack } = useApp();
+  const [busy, setBusy] = useState(false);
+  const sample = async () => { setBusy(true); try { await addSample(sb, today, profile?.name || ""); await reload(); snack(t("sampleAdded")); } catch { snack(t("saveErr")); } setBusy(false); };
   const router = useRouter();
   const view = useTenantView();
   const m = mi(today);
@@ -32,6 +36,7 @@ function HomeView() {
           {greet}
           <Empty icon="bld" title={t("noPropsT")} text={t("noPropsS")}>
             <Link className="btn" href="/property/new"><Icon n="plus" />{t("addProp")}</Link>
+            <button className="btn tx" type="button" onClick={sample} disabled={busy}>{t("trySample")}</button>
           </Empty>
         </div>
       </Shell>
@@ -74,6 +79,7 @@ function HomeView() {
         {!active.length ? (
           <Empty icon="user" title={t("noTenT")} text={t("noTenS")}>
             <Link className="btn" href="/move-in"><Icon n="plus" />{t("moveIn")}</Link>
+            <button className="btn tx" type="button" onClick={sample} disabled={busy}>{t("trySample")}</button>
           </Empty>
         ) : !owing.length ? (
           <div className="allpaid"><Icon n="check" /><span>{t("allPaid", { m: monthName(m, lang) })}</span></div>

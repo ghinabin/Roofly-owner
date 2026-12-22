@@ -6,13 +6,25 @@ import { Gate } from "@/components/Gate";
 import { Shell, H1 } from "@/components/Shell";
 import { Icon } from "@/components/Icon";
 import { initials } from "@/lib/ledger";
+import { useState } from "react";
+import { SAMPLE_AREA, addSample, removeSample } from "@/lib/sample";
 
 export default function More() {
   return <Gate><MoreView /></Gate>;
 }
 
 function MoreView() {
-  const { t, profile, email, lang, cal, saveProfile, sb, snack } = useApp();
+  const { t, profile, email, lang, cal, saveProfile, sb, snack, data, today, reload } = useApp();
+  const [busy, setBusy] = useState(false);
+  const hasSample = data.properties.some((p) => p.area === SAMPLE_AREA);
+  const toggleSample = async () => {
+    setBusy(true);
+    try {
+      if (hasSample) { await removeSample(sb); snack(t("sampleRemoved")); } else { await addSample(sb, today, profile?.name || ""); snack(t("sampleAdded")); }
+      await reload();
+    } catch { snack(t("saveErr")); }
+    setBusy(false);
+  };
   const router = useRouter();
   const signOut = async () => { await sb.auth.signOut(); router.replace("/login"); };
   return (
@@ -26,6 +38,7 @@ function MoreView() {
         <h2 className="sh">{t("manage")}</h2>
         <ul className="list set">
           <li><Link className="row" href="/property/new"><span className="si"><Icon n="bld" /></span><span className="tx"><span className="r1">{t("addProp")}</span></span><Icon n="chev" className="chev" /></Link></li>
+          <li><button className="row" type="button" onClick={toggleSample} disabled={busy}><span className={"si" + (hasSample ? " neg-t" : "")}><Icon n={hasSample ? "trash" : "flask"} /></span><span className="tx"><span className={"r1" + (hasSample ? " neg-t" : "")}>{t(hasSample ? "removeSample" : "addSample")}</span><span className="r2">{t(hasSample ? "removeSampleS" : "addSampleS")}</span></span></button></li>
           <li><button className="row" type="button" onClick={() => snack(t("comingSoon"))}><span className="si"><Icon n="users" /></span><span className="tx"><span className="r1">{t("family")}</span><span className="r2">{t("comingSoon")}</span></span><Icon n="chev" className="chev" /></button></li>
         </ul>
         <h2 className="sh">{t("appSettings")}</h2>
