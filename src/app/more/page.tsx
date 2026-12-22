@@ -1,0 +1,59 @@
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useApp } from "@/components/AppProvider";
+import { Gate } from "@/components/Gate";
+import { Shell, H1 } from "@/components/Shell";
+import { Icon } from "@/components/Icon";
+import { initials } from "@/lib/ledger";
+
+export default function More() {
+  return <Gate><MoreView /></Gate>;
+}
+
+function MoreView() {
+  const { t, profile, email, lang, cal, saveProfile, sb, snack } = useApp();
+  const router = useRouter();
+  const signOut = async () => { await sb.auth.signOut(); router.replace("/login"); };
+  return (
+    <Shell tabs title={t("tMore")}>
+      <div className="pad morev">
+        <H1>{t("tMore")}</H1>
+        <div className="pcard" style={{ cursor: "default" }}>
+          <span className="av pav">{initials(profile?.name || "?")}</span>
+          <span className="tx"><span className="pn">{profile?.name}</span><span className="pp">{email}</span><span className="ps"><Icon n="check" />{t("syncedNow")}</span></span>
+        </div>
+        <h2 className="sh">{t("manage")}</h2>
+        <ul className="list set">
+          <li><Link className="row" href="/property/new"><span className="si"><Icon n="bld" /></span><span className="tx"><span className="r1">{t("addProp")}</span></span><Icon n="chev" className="chev" /></Link></li>
+          <li><button className="row" type="button" onClick={() => snack(t("comingSoon"))}><span className="si"><Icon n="users" /></span><span className="tx"><span className="r1">{t("family")}</span><span className="r2">{t("comingSoon")}</span></span><Icon n="chev" className="chev" /></button></li>
+        </ul>
+        <h2 className="sh">{t("appSettings")}</h2>
+        <ul className="list set">
+          <li>
+            <div className="row srow">
+              <span className="si"><Icon n="globe" /></span>
+              <span className="tx"><span className="r1">{t("language")}</span></span>
+              <div className="seg sm" role="group" aria-label={t("language")}>
+                <button type="button" aria-pressed={lang === "ne"} onClick={() => saveProfile({ lang: "ne" })}>नेपाली</button>
+                <button type="button" aria-pressed={lang === "en"} onClick={() => saveProfile({ lang: "en" })}>English</button>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div className="row srow">
+              <span className="si"><Icon n="cal" /></span>
+              <span className="tx"><span className="r1">{t("calendar")}</span><span className="r2">{t("calHelp")}</span></span>
+              <div className="seg sm" role="group" aria-label={t("calendar")}>
+                <button type="button" aria-pressed={cal === "bs"} onClick={() => saveProfile({ cal: "bs" })}>बि.सं.</button>
+                <button type="button" aria-pressed={cal === "ad"} onClick={() => saveProfile({ cal: "ad" })}>A.D.</button>
+              </div>
+            </div>
+          </li>
+          <li><button className="row" type="button" onClick={signOut}><span className="si neg-t"><Icon n="back" /></span><span className="tx"><span className="r1 neg-t">{t("signOut")}</span></span></button></li>
+        </ul>
+        <p className="small" style={{ textAlign: "center", marginTop: 24 }}>Roofly · v0.1</p>
+      </div>
+    </Shell>
+  );
+}

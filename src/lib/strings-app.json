@@ -1,0 +1,102 @@
+{
+"loginTag": [
+"Rent, sorted. For landlords in Nepal.",
+"भाडा, सजिलो। नेपालका घरधनीका लागि।"
+],
+"withGoogle": [
+"Continue with Google",
+"Google बाट जारी राख्नुहोस्"
+],
+"orEmail": [
+"or use your email",
+"वा इमेल प्रयोग गर्नुहोस्"
+],
+"email": [
+"Email",
+"इमेल"
+],
+"emailBad": [
+"Enter a valid email address.",
+"सही इमेल ठेगाना लेख्नुहोस्।"
+],
+"codeSent": [
+"We sent a 6-digit code to {e}. You can also tap the link in that email.",
+"हामीले {e} मा ६ अंकको कोड पठायौं। इमेलको लिङ्क थिचेर पनि खोल्न सकिन्छ।"
+],
+"otpLabel": [
+"6-digit code",
+"६ अंकको कोड"
+],
+"codeBad": [
+"That code didn't work. Check it, or ask for a new one.",
+"कोड मिलेन। जाँच्नुहोस् वा नयाँ कोड माग्नुहोस्।"
+],
+"changeEmail": [
+"Use a different email",
+"अर्को इमेल प्रयोग गर्नुहोस्"
+],
+"loginErr": [
+"Couldn't sign in. Please try again.",
+"साइन इन हुन सकेन। फेरि प्रयास गर्नुहोस्।"
+],
+"tooMany": [
+"Too many tries. Wait a minute and try again.",
+"धेरै प्रयास भयो। एक मिनेट पर्खेर फेरि गर्नुहोस्।"
+],
+"signOut": [
+"Sign out",
+"साइन आउट"
+],
+"saveErr": [
+"Couldn't save. Check your connection and try again.",
+"सेभ हुन सकेन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।"
+],
+"chooseLang": [
+"Choose your language",
+"आफ्नो भाषा छान्नुहोस्"
+],
+"signedInAs": [
+"Signed in as {e}",
+"{e} बाट साइन इन"
+],
+"hintCoverPlus": [
+"Covers rent to the end of {m}, plus {a} extra.",
+"{m} को अन्त्यसम्मको भाडा पुग्छ, {a} बढी।"
+],
+"nameReq": [
+"Please enter a name.",
+"नाम लेख्नुहोस्।"
+],
+"amtReq": [
+"Enter an amount.",
+"रकम लेख्नुहोस्।"
+],
+"phoneBad": [
+"Enter a 10-digit mobile number.",
+"१० अंकको मोबाइल नम्बर लेख्नुहोस्।"
+],
+"unitReq": [
+"Choose a unit.",
+"कोठा छान्नुहोस्।"
+],
+"rentReq": [
+"Enter the monthly rent.",
+"मासिक भाडा लेख्नुहोस्।"
+],
+"comingSoon": [
+"Coming in the next update.",
+"अर्को अपडेटमा आउँदैछ।"
+],
+"addUnit": [
+"Add a unit",
+"कोठा थप्नुहोस्"
+],
+"unitName": [
+"Unit name",
+"कोठाको नाम"
+],
+"copyText": [
+"Copy message",
+"सन्देश कपी गर्नुहोस्"
+]
+}
